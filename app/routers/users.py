@@ -20,6 +20,7 @@ def register_user(user_in: UserCreate, db: Session = Depends(get_db)):
             detail="E-mail já cadastrado.",
         )
 
+
 @router.get("/me", response_model=UserRead)
 def read_current_user(current_user: User = Depends(get_current_user)):
     return current_user
