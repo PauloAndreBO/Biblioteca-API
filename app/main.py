@@ -1,5 +1,10 @@
 from fastapi import FastAPI
 
+from app.database.session import Base, engine
+from app import models  # noqa: F401  (garante que os models sejam registrados)
+
+Base.metadata.create_all(bind=engine)
+
 app = FastAPI(
     title="Biblioteca Pessoal API",
     description="API para gerenciar livros lidos, avaliações e recomendações.",
@@ -10,4 +15,3 @@ app = FastAPI(
 @app.get("/health")
 def health_check():
     return {"status": "ok"}
-
