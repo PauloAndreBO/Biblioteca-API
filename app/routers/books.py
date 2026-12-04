@@ -1,6 +1,8 @@
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.orm import Session
 
+from app.schemas.external import ExternalBook
+from app.services import open_library_service
 from app.database.session import get_db
 from app.dependencies import get_current_user
 from app.models.user import User
@@ -39,6 +41,30 @@ def list_books(
     return book_service.list_books(db, current_user.id, skip, limit)
 
 
+from app.schemas.external import ExternalBook
+from app.services import open_library_service
+
+
+@router.get("/search", response_model=list[ExternalBook])
+def search_external_books(
+    q: str = Query(min_length=2, max_length=100),
+    limit: int = Query(10, ge=1, le=20),
+    current_user: User = Depends(get_current_user),
+):
+    try:
+        return open_library_service.search_books(q, limit)
+    except open_library_service.ExternalServiceTimeout:
+        raise HTTPException(
+            status_code=status.HTTP_504_GATEWAY_TIMEOUT,
+            detail="A Open Library demorou demais para responder.",
+        )
+    except open_library_service.ExternalServiceError:
+        raise HTTPException(
+            status_code=status.HTTP_502_BAD_GATEWAY,
+            detail="Não foi possível consultar a Open Library.",
+        )
+
+    
 @router.get("/{book_id}", response_model=BookRead)
 def get_book(
     book_id: int,
