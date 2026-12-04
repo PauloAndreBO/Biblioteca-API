@@ -1,7 +1,7 @@
 import os
 
 # Precisa vir antes de importar o app: a configuração exige SECRET_KEY.
-os.environ.setdefault("SECRET_KEY", "chave-usada-apenas-nos-testes")
+os.environ.setdefault("SECRET_KEY", "chave-usada-apenas-nos-testes-com-mais-de-32-bytes")
 
 import pytest
 from fastapi.testclient import TestClient
