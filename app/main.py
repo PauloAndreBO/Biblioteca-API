@@ -1,7 +1,8 @@
 from fastapi import FastAPI
 
 from app.database.session import Base, engine
-from app import models  # noqa: F401  (garante que os models sejam registrados)
+from app import models  # noqa: F401
+from app.routers import users
 
 Base.metadata.create_all(bind=engine)
 
@@ -10,6 +11,8 @@ app = FastAPI(
     description="API para gerenciar livros lidos, avaliações e recomendações.",
     version="0.1.0",
 )
+
+app.include_router(users.router)
 
 
 @app.get("/health")
