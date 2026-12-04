@@ -5,7 +5,7 @@ from app import models  # noqa: F401
 from app.routers import users
 from app.routers import auth, users
 from app.routers import auth, books, users
-
+from app.routers import auth, books, reviews, users
 
 
 
@@ -24,7 +24,8 @@ app.include_router(auth.router)
 app.include_router(users.router)
 app.include_router(auth.router)
 app.include_router(books.router)
-
+app.include_router(books.router)
+app.include_router(reviews.router)
 
 
 
