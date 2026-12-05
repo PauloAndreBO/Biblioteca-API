@@ -99,3 +99,51 @@ def test_me_returns_current_user(client, auth_headers):
 
     assert response.status_code == 200
     assert response.json()["email"] == "ana@email.com"
+
+
+def test_email_is_normalized_to_lowercase(client):
+    response = client.post(
+        "/users", json={"email": "Ana@Email.com", "password": "senha12345"}
+    )
+
+    assert response.status_code == 201
+    assert response.json()["email"] == "ana@email.com"
+
+
+def test_register_same_email_with_different_case_returns_409(client):
+    client.post("/users", json=USER)
+
+    response = client.post(
+        "/users", json={"email": "ANA@email.com", "password": "senha12345"}
+    )
+
+    assert response.status_code == 409
+
+
+def test_login_ignores_email_case(client):
+    client.post("/users", json=USER)
+
+    response = client.post(
+        "/auth/login", data={"username": "ANA@Email.com", "password": USER["password"]}
+    )
+
+    assert response.status_code == 200
+
+
+def test_password_over_72_bytes_returns_422(client):
+    # 40 caracteres, mas 80 bytes (cada "ç" ocupa 2 bytes em UTF-8)
+    response = client.post(
+        "/users", json={"email": "ana@email.com", "password": "ç" * 40}
+    )
+
+    assert response.status_code == 422
+
+
+def test_login_with_very_long_password_returns_401(client):
+    client.post("/users", json=USER)
+
+    response = client.post(
+        "/auth/login", data={"username": USER["email"], "password": "a" * 100}
+    )
+
+    assert response.status_code == 401

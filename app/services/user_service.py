@@ -11,7 +11,7 @@ class EmailAlreadyRegisteredError(Exception):
 
 
 def get_user_by_email(db: Session, email: str) -> User | None:
-    return db.scalar(select(User).where(User.email == email))
+    return db.scalar(select(User).where(User.email == email.lower()))
 
 
 def create_user(db: Session, user_in: UserCreate) -> User:

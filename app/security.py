@@ -3,6 +3,8 @@ from datetime import datetime, timedelta, timezone
 import bcrypt
 import jwt
 
+MAX_PASSWORD_BYTES = 72
+
 from app.config import settings
 
 
@@ -11,7 +13,10 @@ def hash_password(password: str) -> str:
 
 
 def verify_password(password: str, hashed_password: str) -> bool:
-    return bcrypt.checkpw(password.encode("utf-8"), hashed_password.encode("utf-8"))
+    password_bytes = password.encode("utf-8")
+    if len(password_bytes) > MAX_PASSWORD_BYTES:
+        return False
+    return bcrypt.checkpw(password_bytes, hashed_password.encode("utf-8"))
 
 
 def create_access_token(user_id: int) -> str:
