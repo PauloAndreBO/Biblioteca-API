@@ -8,6 +8,7 @@ from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
+from app.rate_limit import login_limiter
 
 from app import models  # noqa: F401
 from app.database.session import Base, get_db
@@ -59,3 +60,8 @@ def auth_headers(client):
 @pytest.fixture()
 def other_auth_headers(client):
     return register_and_login(client, "bruno@email.com")
+
+@pytest.fixture(autouse=True)
+def reset_login_limiter():
+    login_limiter.clear()
+    yield
