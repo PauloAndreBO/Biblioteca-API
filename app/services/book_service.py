@@ -1,5 +1,6 @@
 from sqlalchemy import select
 from sqlalchemy.orm import Session
+from sqlalchemy.exc import IntegrityError
 
 from app.models.book import Book
 from app.schemas.book import BookCreate, BookUpdate
@@ -54,3 +55,27 @@ def update_book(db: Session, book: Book, book_in: BookUpdate) -> Book:
 def delete_book(db: Session, book: Book) -> None:
     db.delete(book)
     db.commit()
+
+def get_book_by_external_id(
+    db: Session, user_id: int, external_id: str
+) -> Book | None:
+    return db.scalar(
+        select(Book).where(Book.user_id == user_id, Book.external_id == external_id)
+    )
+
+
+def create_book(db: Session, user_id: int, book_in: BookCreate) -> Book:
+    if book_in.external_id and get_book_by_external_id(
+        db, user_id, book_in.external_id
+    ):
+        raise BookAlreadyExistsError()
+
+    book = Book(user_id=user_id, **book_in.model_dump())
+    db.add(book)
+    try:
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        raise BookAlreadyExistsError()
+    db.refresh(book)
+    return book
