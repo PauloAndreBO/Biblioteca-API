@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meus livros · Biblioteca Pessoal</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Biblioteca Pessoal</h1>
+    <nav class="nav">
+      <a href="/">Início</a>
+      <a href="/livros.html" aria-current="page">Meus livros</a>
+      <button type="button" id="logout" class="btn-nav">Sair</button>
+    </nav>
+  </header>
+
+  <main class="container wide">
+    <div id="message" class="message" role="alert" hidden></div>
+
+    <section class="card">
+      <h2>Adicionar livro</h2>
+      <form id="book-form" class="form-grid">
+        <div class="full">
+          <label for="title">Título</label>
+          <input id="title" name="title" type="text" maxlength="255" required>
+        </div>
+        <div class="full">
+          <label for="author">Autor</label>
+          <input id="author" name="author" type="text" maxlength="255" required>
+        </div>
+        <div>
+          <label for="genre">Gênero (opcional)</label>
+          <input id="genre" name="genre" type="text" maxlength="100">
+        </div>
+        <div>
+          <label for="year">Ano (opcional)</label>
+          <input id="year" name="year" type="number" min="0" max="2100">
+        </div>
+        <div class="full">
+          <button type="submit" class="btn-primary">Adicionar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Meus livros</h2>
+      <p id="empty" class="muted" hidden>Você ainda não cadastrou livros.</p>
+      <ul id="book-list" class="book-list"></ul>
+      <div class="pager">
+        <button type="button" id="prev" class="btn-secondary">Anterior</button>
+        <span id="page-info"></span>
+        <button type="button" id="next" class="btn-secondary">Próxima</button>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/js/livros.js"></script>
+</body>
+</html>
