@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Biblioteca Pessoal</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Biblioteca Pessoal</h1>
+  </header>
+
+  <main class="container">
+    <div id="message" class="message" role="alert" hidden></div>
+
+    <section id="auth-section" class="card" hidden>
+      <form id="login-form" hidden>
+        <h2>Entrar</h2>
+        <label for="login-email">E-mail</label>
+        <input id="login-email" name="email" type="email" autocomplete="username" required>
+        <label for="login-password">Senha</label>
+        <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+        <button type="submit" class="btn-primary">Entrar</button>
+        <p class="switch">Não tem conta? <button type="button" id="go-register" class="btn-link">Cadastre-se</button></p>
+      </form>
+
+      <form id="register-form" hidden>
+        <h2>Criar conta</h2>
+        <label for="register-email">E-mail</label>
+        <input id="register-email" name="email" type="email" autocomplete="username" required>
+        <label for="register-password">Senha (mínimo de 8 caracteres)</label>
+        <input id="register-password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+        <button type="submit" class="btn-primary">Cadastrar</button>
+        <p class="switch">Já tem conta? <button type="button" id="go-login" class="btn-link">Entrar</button></p>
+      </form>
+    </section>
+
+    <section id="session-section" class="card" hidden>
+      <h2>Bem-vindo</h2>
+      <p>Você está logado como <strong id="user-email"></strong>.</p>
+      <button type="button" id="logout" class="btn-secondary">Sair</button>
+    </section>
+  </main>
+
+  <script type="module" src="/js/auth.js"></script>
+</body>
+</html>
