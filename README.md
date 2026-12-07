@@ -10,6 +10,7 @@ API REST para organizar livros lidos, avaliá-los e receber recomendações de l
 - Avaliação de livros com nota de 1 a 5 e resenha curta
 - Recomendações baseadas no autor e no gênero mais bem avaliados pelo usuário, com o motivo de cada sugestão
 - Documentação interativa gerada automaticamente (Swagger)
+![Documentação Swagger](docs/swagger.png)
 
 ## Tecnologias
 
