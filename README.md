@@ -51,7 +51,7 @@ Requer Docker e Docker Compose.
 
 ```bash
 git clone https://github.com/PauloAndreBO/Blibioteca-API.git
-cd NOME_DO_REPOSITORIO
+cd Biblioteca-API 
 cp .env.example .env
 ```
 
