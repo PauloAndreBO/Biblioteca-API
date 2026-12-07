@@ -124,3 +124,8 @@ input:focus-visible, button:focus-visible { outline: 2px solid var(--primary); o
 .pager { display: flex; justify-content: space-between; align-items: center; margin-top: 1rem; }
 
 .message.success { background: #def7ec; color: #03543f; }
+.search-row { display: flex; gap: 0.5rem; }
+.search-row input { margin-bottom: 0; flex: 1; min-width: 0; }
+.search-row button { white-space: nowrap; }
+#search-status:empty { display: none; }
+#search-results { margin-top: 0.5rem; }

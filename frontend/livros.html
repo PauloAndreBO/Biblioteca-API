@@ -19,8 +19,20 @@
   <main class="container wide">
     <div id="message" class="message" role="alert" hidden></div>
 
+        <section class="card">
+      <h2>Buscar na Open Library</h2>
+      <form id="search-form" class="search-row">
+        <input id="search-q" type="search" maxlength="100" placeholder="Título ou autor" aria-label="Buscar livro" required>
+        <button type="submit" id="search-button" class="btn-secondary">Buscar</button>
+      </form>
+      <p id="search-status" class="muted" role="status"></p>
+      <p id="search-empty" class="muted" hidden>Nenhum resultado encontrado.</p>
+      <ul id="search-results" class="book-list"></ul>
+    </section>
+
     <section class="card">
       <h2>Adicionar livro</h2>
+      <p id="linked" class="muted" hidden>Vinculado à Open Library (<span id="linked-id"></span>).</p>
       <form id="book-form" class="form-grid">
         <div class="full">
           <label for="title">Título</label>
