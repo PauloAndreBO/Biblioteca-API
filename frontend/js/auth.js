@@ -1,20 +1,6 @@
 import { request, setToken, getToken, clearToken, ApiError } from "./api.js";
 import { $, showMessage, hideMessage } from "./ui.js";
 
-
-const $ = (id) => document.getElementById(id);
-
-function showMessage(text, kind = "error") {
-  const el = $("message");
-  el.textContent = text; // textContent: nunca interpreta HTML
-  el.className = `message ${kind}`;
-  el.hidden = false;
-}
-
-function hideMessage() {
-  $("message").hidden = true;
-}
-
 function showForm(name) {
   $("login-form").hidden = name !== "login";
   $("register-form").hidden = name !== "register";
