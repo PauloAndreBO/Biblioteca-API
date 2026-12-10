@@ -1,5 +1,6 @@
 import { request } from "./api.js";
 import { $, showMessage, requireAuth, bindLogout, safely } from "./ui.js";
+import { createReview } from "./avaliacao.js";
 
 const PAGE_SIZE = 10;
 const SEARCH_LIMIT = 10;
@@ -41,7 +42,12 @@ function renderBook(book) {
   remove.setAttribute("aria-label", `Excluir ${book.title}`);
   remove.addEventListener("click", () => onDelete(book, remove));
 
-  li.append(info, remove);
+  const { toggle, panel } = createReview(book);
+  const actions = document.createElement("div");
+  actions.className = "book-actions";
+  actions.append(toggle, remove);
+
+  li.append(info, actions, panel);
   return li;
 }
 

@@ -48,7 +48,7 @@ body {
 
 label { display: block; margin-bottom: 0.25rem; font-weight: 600; font-size: 0.9rem; }
 
-input {
+input, textarea {
   width: 100%;
   padding: 0.6rem;
   margin-bottom: 1rem;
@@ -107,6 +107,7 @@ input:focus-visible, button:focus-visible { outline: 2px solid var(--primary); o
 .book-list { list-style: none; margin: 0; padding: 0; }
 .book {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
