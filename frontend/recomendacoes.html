@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recomendações · Biblioteca Pessoal</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Biblioteca Pessoal</h1>
+    <nav class="nav">
+      <a href="/">Início</a>
+      <a href="/livros.html">Meus livros</a>
+      <a href="/recomendacoes.html" aria-current="page">Recomendações</a>
+      <button type="button" id="logout" class="btn-nav">Sair</button>
+    </nav>
+  </header>
+
+  <main class="container wide">
+    <div id="message" class="message" role="alert" hidden></div>
+
+    <section class="card">
+      <h2>Recomendações para você</h2>
+      <p id="status" class="muted" role="status"></p>
+      <p id="taste" class="muted" hidden></p>
+      <p id="empty" class="muted" hidden></p>
+      <ul id="recommendations" class="book-list"></ul>
+      <button type="button" id="reload" class="btn-secondary" hidden>Atualizar</button>
+    </section>
+  </main>
+
+  <script type="module" src="/js/recomendacoes.js"></script>
+</body>
+</html>
