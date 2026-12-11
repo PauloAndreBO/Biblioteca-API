@@ -8,13 +8,16 @@ API REST para organizar livros lidos, avaliá-los e receber recomendações de l
 - CRUD de livros, isolado por usuário (cada um só enxerga os próprios livros)
 - Busca na Open Library para autocompletar o cadastro de um livro
 - Avaliação de livros com nota de 1 a 5 e resenha curta
+- Front-end simples (HTML, CSS e JavaScript puros), servido pela própria API
 - Recomendações baseadas no autor e no gênero mais bem avaliados pelo usuário, com o motivo de cada sugestão
 - Documentação interativa gerada automaticamente (Swagger)
 ![Documentação Swagger](docs/swagger.png)
+![Front-end](docs/frontend.png)
 
 ## Tecnologias
 
 Python, FastAPI, SQLAlchemy 2.0, Pydantic, PostgreSQL (SQLite em desenvolvimento), JWT (PyJWT), bcrypt, httpx, Pytest, Docker e Docker Compose.
+Front-end em HTML, CSS e JavaScript puros (sem framework e sem build).
 
 ## Arquitetura
 
@@ -74,6 +77,22 @@ docker compose up --build
 ```
 
 A API sobe em `http://localhost:8000` e a documentação em `http://localhost:8000/docs`. Os dados ficam num volume do Docker e sobrevivem a reinicializações.
+
+
+## Front-end
+
+Com a API rodando, abra `http://localhost:8000/`. Não precisa de Node nem de build: são arquivos estáticos em `frontend/`, servidos pela FastAPI com `StaticFiles`.
+
+Telas: cadastro e login, meus livros (lista paginada, cadastro, exclusão e avaliação), busca na Open Library para preencher o cadastro e recomendações com o motivo de cada sugestão. A documentação da API continua em `/docs`.
+
+Decisões:
+
+- **Mesma origem da API:** não precisa de CORS, e `docker compose up` sobe tudo.
+- **Sem framework:** o foco do projeto é o backend, e o front mostra como a API é consumida. Todas as chamadas passam por um único módulo (`frontend/js/api.js`), que coloca o token e converte os erros (401, 409, 422, 429 e 502/504) em mensagens.
+- **Sem `innerHTML` com dados externos:** títulos, autores e resenhas entram na página com `textContent`, para evitar XSS.
+
+Limitação do token: ele fica em `sessionStorage`, então não sobrevive ao fechamento da aba, mas qualquer JavaScript da página consegue lê-lo (por isso o cuidado com XSS). Em produção, o mais seguro seria um cookie `HttpOnly` com HTTPS. O JWT dura 30 minutos e não há refresh token: ao expirar, o front volta ao login.
+
 
 ### Sem Docker
 
